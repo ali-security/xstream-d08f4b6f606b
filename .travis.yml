@@ -1,10 +1,9 @@
 language: java
+dist: focal
 jdk:
-  - oraclejdk8
-  - oraclejdk7
-  - openjdk6
+  - openjdk8
 install: true
-script: "mvn -V -B -e clean package"
+script: "mvn -V -B -e clean package -pl '!xstream-distribution'"
 cache:
     directories:
     - $HOME/.m2
