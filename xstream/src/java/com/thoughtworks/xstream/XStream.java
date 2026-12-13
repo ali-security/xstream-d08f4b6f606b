@@ -686,6 +686,13 @@ public class XStream {
             "jdk.nashorn.internal.objects.NativeString"});
         denyTypesByRegExp(new Pattern[]{LAZY_ITERATORS, JAVAX_CRYPTO, JAXWS_FILE_STREAM});
         allowTypeHierarchy(Exception.class);
+        denyTypesByWildcard(new String[]{"sun.reflect.**", "sun.tracing.**", "com.sun.corba.**"});
+        denyTypesByRegExp(new String[]{
+            ".*\\.ws\\.client\\.sei\\..*", //
+            ".*\\$ProxyLazyValue", //
+            "com\\.sun\\.jndi\\..*Enumerat(?:ion|or)", //
+            ".*\\$URLData", //
+            ".*\\.xsltc\\.trax\\.TemplatesImpl"});
     }
 
     protected void setupAliases() {
